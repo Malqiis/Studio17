@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dcefea">
+<title>Pulau Mayat — A Misty Island Storybook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mist:#dcefea;--foam:#a8d5d1;--sea:#5f9ea0;--deep:#245b60;--sand:#f6e9c9;--ink:#21494d;--paper:#fffdf7;--white:#fff;--shadow:0 16px 42px #245b6018;--radius:24px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Nunito","Noto Sans",sans-serif;font-size:17px;line-height:1.65}
+button,a,select{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #d18a55;outline-offset:4px}
+h1,h2,h3,.brand,.button,.nav a{font-family:"Fredoka",sans-serif}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.6rem,6vw,5.4rem);line-height:1.04;letter-spacing:-.03em;margin-bottom:18px}
+h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;margin-bottom:14px}
+h3{font-size:1.35rem;line-height:1.2}
+p{max-width:68ch}
+.container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.eyebrow{font:700 .78rem "Quicksand",sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--sea)}
+.muted{color:#587b7d}
+.site-header{position:sticky;top:0;z-index:20;background:#fffdf7eF;backdrop-filter:blur(14px);border-bottom:1px solid #dcefea}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:1.3rem;font-weight:600;display:flex;align-items:center;gap:10px;color:var(--deep)}
+.brand-mark{width:38px;height:38px;border-radius:50% 50% 45% 45%;background:var(--foam);display:grid;place-items:center;font-size:1.2rem}
+.nav{display:flex;align-items:center;gap:22px;font:500 .95rem "Quicksand",sans-serif}
+.nav a:hover{color:var(--sea)}
+.header-actions{display:flex;align-items:center;gap:10px}
+select{border:1px solid #c3deda;border-radius:999px;background:#fff;padding:10px 14px;color:var(--deep);font:600 .9rem "Quicksand",sans-serif;max-width:100%}
+.menu-toggle{display:none;border:1px solid #c3deda;background:#fff;border-radius:14px;padding:9px 12px;color:var(--deep)}
+.hero{position:relative;overflow:hidden;padding:74px 0 86px;background:linear-gradient(180deg,#dcefea 0%,#eaf4ed 65%,#fffdf7 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:40px}
+.hero-copy{position:relative;z-index:2}
+.hero h1 span{color:var(--sea);display:block}
+.hero p{font-size:1.12rem;color:#52777a;max-width:440px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 22px;font-weight:500;transition:transform .2s,box-shadow .2s;background:var(--deep);color:white;box-shadow:0 7px 0 #17464a}
+.button:hover{transform:translateY(-2px);box-shadow:0 9px 0 #17464a}
+.button.secondary{background:#fffdf7;color:var(--deep);border:1px solid #c5dfda;box-shadow:0 5px 0 #d8e7df}
+.button.small{padding:9px 16px;font-size:.95rem}
+.hero-art{min-height:400px;position:relative;display:grid;place-items:center}
+.island-scene{width:100%;max-width:600px;filter:drop-shadow(0 18px 28px #2c747322)}
+.float-note{position:absolute;background:#fffdf0eF;padding:10px 16px;border-radius:18px;box-shadow:var(--shadow);font:600 .9rem "Quicksand",sans-serif}
+.note-one{left:1%;top:15%;transform:rotate(-5deg)}.note-two{right:2%;bottom:13%;transform:rotate(4deg)}
+.section{padding:82px 0}
+.section.soft{background:#edf6f1}
+.section-head{max-width:680px;margin:0 auto 38px;text-align:center}
+.section-head p{margin:0 auto;color:#587b7d}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid #e2efea;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card-art{height:150px;border-radius:18px;background:linear-gradient(145deg,#dcefea,#a8d5d1);display:grid;place-items:center;font-size:4.2rem;margin-bottom:18px}
+.card p{font-size:.97rem;color:#587b7d;margin-bottom:0}
+.story-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.story-panel{background:#fff;border:1px solid #e2efea;border-radius:28px;padding:clamp(20px,4vw,38px);box-shadow:var(--shadow)}
+.story-illustration{min-height:330px;border-radius:24px;overflow:hidden;background:linear-gradient(#d9eeeb,#a8d5d1);display:grid;place-items:center}
+.story-illustration svg{width:100%;height:auto;display:block}
+.story-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+.page-count{font:700 .9rem "Quicksand",sans-serif;background:#edf6f1;padding:7px 12px;border-radius:999px}
+.story-title{font-size:1.75rem;margin-bottom:12px}
+.story-text{font-size:1.08rem;min-height:116px}
+.story-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.story-controls .button{box-shadow:none;padding:11px 17px}
+.story-controls .button:disabled{opacity:.4;cursor:not-allowed}
+.dots{display:flex;gap:7px;align-items:center}
+.dot{width:8px;height:8px;border:0;padding:0;border-radius:50%;background:#c8dfda}
+.dot.active{background:var(--deep);width:22px;border-radius:99px}
+.language-note{font-size:.85rem;color:#6b898a;margin-top:16px}
+.ar-box{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:#dcefea;border-radius:30px;padding:clamp(24px,5vw,48px)}
+.ar-preview{position:relative;min-height:280px;border-radius:22px;background:linear-gradient(#a8d5d1,#5f9ea0);display:grid;place-items:center;overflow:hidden}
+.ar-preview .island-mini{font-size:8rem;filter:drop-shadow(0 10px 8px #245b6025)}
+.ar-overlay{position:absolute;bottom:14px;left:14px;right:14px;text-align:center;background:#fffdf0e8;padding:9px;border-radius:12px;font:600 .85rem "Quicksand",sans-serif}
+#cameraVideo{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-preview.camera-on #cameraVideo{display:block}
+.ar-preview.camera-on .island-mini{position:relative;z-index:1;font-size:5rem}
+.ar-preview.camera-on .ar-overlay{z-index:2}
+.ar-status{font-size:.9rem;color:#52777a;margin-top:10px}
+.footer{padding:34px 0;background:#245b60;color:#e8f4ef}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer p{margin:0;font-size:.9rem}
+.modal-backdrop{position:fixed;inset:0;z-index:50;background:#173e42b8;display:none;place-items:center;padding:20px}
+.modal-backdrop.open{display:grid}
+.modal{background:#fffdf7;border-radius:24px;padding:26px;width:min(560px,100%);max-height:85vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.close{border:0;background:#edf6f1;border-radius:50%;width:40px;height:40px;color:var(--deep);font-size:1.2rem}
+.smallprint{font-size:.88rem;color:#678486}
+@media(max-width:850px){.hero-grid,.story-layout,.ar-box{grid-template-columns:1fr}.hero-art{min-height:310px}.cards{grid-template-columns:1fr 1fr}.nav{gap:13px}}
+@media(max-width:640px){.container{width:min(100% - 28px,560px)}.header-inner{min-height:68px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:68px;left:14px;right:14px;background:#fffdf7;border:1px solid #dcefea;border-radius:18px;padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.nav.open{display:flex}.header-actions{gap:7px}.header-actions select{max-width:105px;padding:9px}.brand{font-size:1.05rem}.brand-mark{width:32px;height:32px}.hero{padding:48px 0 60px}.hero-grid{gap:12px}.hero-art{min-height:245px}.float-note{font-size:.75rem}.section{padding:60px 0}.cards{grid-template-columns:1fr}.card-art{height:130px}.story-illustration{min-height:230px}.story-controls{flex-wrap:wrap}.dots{order:3;width:100%;justify-content:center}.footer-inner{flex-direction:column;align-items:flex-start}.ar-preview{min-height:220px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="Pulau Mayat home"><span class="brand-mark">🌊</span><span>Pulau Mayat</span></a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="#story" data-i18n="navStory">Storybook</a>
+      <a href="#characters" data-i18n="navCharacters">Characters</a>
+      <a href="#ar">AR Experience</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+    </nav>
+    <div class="header-actions">
+      <label class="sr-only" for="language">Language</label>
+      <select id="language" aria-label="Choose language">
+        <option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="kdy">Kedayan</option>
+      </select>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow" data-i18n="eyebrow">A story from the waters of Labuan</div>
+      <h1 data-i18n="heroTitle">A legend <span>beneath the mist</span></h1>
+      <p data-i18n="heroDesc">Sail into a gentle, magical tale of Pulau Mayat, where a promise and the ocean are woven together.</p>
+      <div class="actions">
+        <a class="button" href="#story" data-i18n="startReading">Start reading <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="#characters" data-i18n="meetCharacters">Meet the characters</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="float-note note-one" data-i18n="noteOne">A little island, a big story</span>
+      <svg class="island-scene" viewBox="0 0 620 440" role="img" aria-label="A green island floating in a misty aquamarine sea">
+        <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c2e4df"/><stop offset="1" stop-color="#78b9b7"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91bba1"/><stop offset="1" stop-color="#477d72"/></linearGradient></defs>
+        <ellipse cx="310" cy="300" rx="285" ry="100" fill="url(#sea)"/>
+        <path d="M48 286 Q130 252 204 270 T365 260 T578 280 Q520 340 420 355 Q240 385 100 330Z" fill="#a8d5d1" opacity=".7"/>
+        <path d="M104 278 Q160 188 246 183 Q294 106 376 154 Q467 152 524 267 Q435 307 322 306 Q198 316 104 278Z" fill="url(#hill)"/>
+        <path d="M191 230 Q225 151 292 161 Q334 100 385 166 Q442 173 465 244 Q385 269 311 265 Q238 268 191 230Z" fill="#6f9e83"/>
+        <g fill="#3f776d"><circle cx="250" cy="183" r="30"/><circle cx="293" cy="163" r="37"/><circle cx="350" cy="170" r="31"/><circle cx="402" cy="205" r="34"/><circle cx="214" cy="224" r="27"/><circle cx="450" cy="242" r="25"/></g>
+        <g fill="#d9ece1" opacity=".75"><ellipse cx="160" cy="142" rx="95" ry="22"/><ellipse cx="392" cy="112" rx="110" ry="26"/><ellipse cx="470" cy="165" rx="105" ry="22"/></g>
+        <path d="M80 305 Q150 285 218 307 T370 308 T540 302" fill="none" stroke="#e8f5ec" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <g transform="translate(295 274)"><path d="M-30 0 Q0 -10 35 0 L27 16 L-20 16Z" fill="#8c694b"/><path d="M2 -35 L2 -3" stroke="#6e5949" stroke-width="4"/><path d="M0 -32 L0 -3 L-25 -8Z" fill="#f6e9c9"/><path d="M5 -30 L5 -3 L25 -8Z" fill="#fff8e6"/></g>
+        <g fill="#f7f3df" opacity=".9"><circle cx="110" cy="100" r="3"/><circle cx="500" cy="90" r="3"/><circle cx="535" cy="210" r="2"/></g>
+      </svg>
+      <span class="float-note note-two" data-i18n="noteTwo">Turn the page. Find the magic.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="story">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow" data-i18n="storyEyebrow">Your story begins here</div><h2 data-i18n="storyHeading">A page at a time</h2><p data-i18n="storyIntro">Read the legend, meet its characters, and follow the story across the sea.</p></div>
+    <div class="story-layout">
+      <div class="story-illustration" id="storyArt" aria-label="Story illustration">
+        <svg viewBox="0 0 600 400" role="img" aria-label="A peaceful riverside village"><rect width="600" height="400" fill="#d9eeeb"/><circle cx="470" cy="76" r="38" fill="#f6e9c9"/><path d="M0 210 Q120 160 240 215 T600 190V400H0Z" fill="#a8d5d1"/><path d="M0 285 Q160 235 320 280 T600 265V400H0Z" fill="#5f9ea0"/><path d="M70 235 L160 155 L250 235Z" fill="#6e9980"/><rect x="105" y="235" width="110" height="65" rx="4" fill="#f6e9c9"/><path d="M90 237 L160 185 L230 237Z" fill="#a86f53"/><rect x="145" y="260" width="28" height="40" fill="#8b6c51"/><path d="M330 270 Q390 240 450 270 L430 292 L350 292Z" fill="#8c694b"/><path d="M390 223V270L355 258Z" fill="#fff8e6"/><path d="M394 222V270L430 258Z" fill="#f6e9c9"/></svg>
+      </div>
+      <article class="story-panel" aria-live="polite">
+        <div class="story-top"><span class="eyebrow" data-i18n="storyLabel">Pulau Mayat story</span><span class="page-count" id="pageCount">1 / 6</span></div>
+        <h3 class="story-title" id="pageTitle">The village by the river</h3>
+        <p class="story-text" id="pageText">Long ago, near the calm waters of Labuan, there lived a young man named Awang Gading. The village was peaceful, and the river carried stories from faraway places.</p>
+        <div class="story-controls">
+          <button class="button secondary small" id="prevPage" disabled>← <span data-i18n="previous">Previous</span></button>
+          <div class="dots" id="pageDots" aria-label="Story page progress"></div>
+          <button class="button small" id="nextPage"><span data-i18n="next">Next</span> →</button>
+        </div>
+        <p class="language-note" data-i18n="storyNote">Story text is a sample adaptation. Replace it with your approved folklore text.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="characters">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow" data-i18n="charactersEyebrow">Friends from the legend</div><h2 data-i18n="charactersHeading">Meet the characters</h2><p data-i18n="charactersIntro">Every story has someone to remember. Say hello to the people of Pulau Mayat.</p></div>
+    <div class="cards">
+      <article class="card"><div class="card-art" aria-hidden="true">🛶</div><h3>Awang Gading</h3><p data-i18n="awangDesc">A kind young man whose journey begins beside the river.</p></article>
+      <article class="card"><div class="card-art" aria-hidden="true">✨</div><h3>Dayang Kumunah</h3><p data-i18n="dayangDesc">A mysterious and gentle girl whose arrival changes the village.</p></article>
+      <article class="card"><div class="card-art" aria-hidden="true">🐟</div><h3 data-i18n="patinName">The Patin Fish</h3><p data-i18n="patinDesc">A special part of the river's story and the promise that must be kept.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ar">
+  <div class="container">
+    <div class="ar-box">
+      <div><div class="eyebrow" data-i18n="arEyebrow">A little magic on your screen</div><h2 data-i18n="arHeading">Bring the island to life</h2><p data-i18n="arDesc">Try a camera preview and imagine the island appearing around you. You can also enjoy the story without using a camera.</p><button class="button" id="cameraButton" data-i18n="cameraStart">Try camera preview</button><p class="ar-status" id="cameraStatus" role="status">Camera is off. This demo does not track storybook markers.</p></div>
+      <div class="ar-preview" id="arPreview"><video id="cameraVideo" autoplay muted playsinline></video><div class="island-mini" aria-hidden="true">🏝️</div><div class="ar-overlay" data-i18n="arOverlay">Your Pulau Mayat scene will appear here</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="about">
+  <div class="container section-head"><div class="eyebrow" data-i18n="aboutEyebrow">A story from Labuan</div><h2 data-i18n="aboutHeading">Keeping a local legend alive</h2><p data-i18n="aboutText">Pulau Mayat is a children’s storybook concept inspired by local folklore. This website is designed to share the tale in a gentle, interactive way for young readers and their families.</p></div>
+</section>
+</main>
+
+<footer class="footer"><div class="container footer-inner"><a class="brand" href="#home" style="color:#e8f4ef"><span class="brand-mark">🌊</span><span>Pulau Mayat</span></a><p data-i18n="footerText">A little story, carried by the sea.</p></div></footer>
+
+<script>
+const translations={
+en:{navStory:"Storybook",navCharacters:"Characters",navAbout:"About",eyebrow:"A story from the waters of Labuan",heroTitle:'A legend <span>beneath the mist</span>',heroDesc:"Sail into a gentle, magical tale of Pulau Mayat, where a promise and the ocean are woven together.",startReading:"Start reading",meetCharacters:"Meet the characters",noteOne:"A little island, a big story",noteTwo:"Turn the page. Find the magic.",storyEyebrow:"Your story begins here",storyHeading:"A page at a time",storyIntro:"Read the legend, meet its characters, and follow the story across the sea.",storyLabel:"Pulau Mayat story",previous:"Previous",next:"Next",storyNote:"Story text is a sample adaptation. Replace it with your approved folklore text.",charactersEyebrow:"Friends from the legend",charactersHeading:"Meet the characters",charactersIntro:"Every story has someone to remember. Say hello to the people of Pulau Mayat.",awangDesc:"A kind young man whose journey begins beside the river.",dayangDesc:"A mysterious and gentle girl whose arrival changes the village.",patinName:"The Patin Fish",patinDesc:"A special part of the river's story and the promise that must be kept.",arEyebrow:"A little magic on your screen",arHeading:"Bring the island to life",arDesc:"Try a camera preview and imagine the island appearing around you. You can also enjoy the story without using a camera.",cameraStart:"Try camera preview",cameraStop:"Stop camera",cameraOff:"Camera is off. This demo does not track storybook markers.",cameraOn:"Camera preview is active. This is a visual demo, not full AR tracking.",cameraError:"Camera access is unavailable. You can still enjoy the story.",arOverlay:"Your Pulau Mayat scene will appear here",aboutEyebrow:"A story from Labuan",aboutHeading:"Keeping a local legend alive",aboutText:"Pulau Mayat is a children’s storybook concept inspired by local folklore. This website is designed to share the tale in a gentle, interactive way for young readers and their families.",footerText:"A little story, carried by the sea.",pages:[["The village by the river","Long ago, near the calm waters of Labuan, there lived a young man named Awang Gading. The village was peaceful, and the river carried stories from faraway places."],["A mysterious discovery","One day, a glowing baby was found near the river. The villagers welcomed her with care and named her Dayang Kumunah."],["A growing friendship","As the years passed, Awang Gading and Dayang Kumunah grew close. Their days were filled with kindness, laughter, and the gentle sounds of the village."],["A promise to keep","Before their marriage, a promise was made. It was a promise to be remembered, even when life became busy and the village grew quiet."],["The river remembers","One morning, the river seemed different. A secret from long ago came to light, and the people remembered how important it is to keep a promise."],["The legend lives on","And so the story of Pulau Mayat was carried from one generation to the next, like a little boat travelling across the sea."]]},
+ms:{navStory:"Buku Cerita",navCharacters:"Watak",navAbout:"Tentang",eyebrow:"Kisah dari perairan Labuan",heroTitle:'Legenda <span>di sebalik kabus</span>',heroDesc:"Belayar ke dalam kisah ajaib Pulau Mayat, tempat janji dan lautan terjalin bersama.",startReading:"Mula membaca",meetCharacters:"Kenali watak",noteOne:"Pulau kecil, kisah besar",noteTwo:"Selak halaman. Temui keajaiban.",storyEyebrow:"Kisah bermula di sini",storyHeading:"Selangkah demi selangkah",storyIntro:"Baca legenda, kenali wataknya, dan ikuti kisah merentasi lautan.",storyLabel:"Kisah Pulau Mayat",previous:"Sebelumnya",next:"Seterusnya",storyNote:"Teks ini ialah contoh adaptasi. Gantikan dengan teks cerita rakyat yang telah disahkan.",charactersEyebrow:"Sahabat dalam legenda",charactersHeading:"Kenali watak-watak",charactersIntro:"Setiap kisah mempunyai watak yang dikenang. Mari berkenalan dengan penduduk Pulau Mayat.",awangDesc:"Seorang pemuda yang baik hati. Perjalanannya bermula di tepi sungai.",dayangDesc:"Seorang gadis yang lembut dan misteri. Kehadirannya mengubah kehidupan kampung.",patinName:"Ikan Patin",patinDesc:"Bahagian penting dalam kisah sungai dan janji yang perlu ditepati.",arEyebrow:"Sedikit keajaiban di skrin",arHeading:"Hidupkan pulau ini",arDesc:"Cuba paparan kamera dan bayangkan pulau muncul di sekeliling anda. Anda juga boleh membaca cerita tanpa kamera.",cameraStart:"Cuba paparan kamera",cameraStop:"Hentikan kamera",cameraOff:"Kamera dimatikan. Demo ini tidak mengesan penanda buku cerita.",cameraOn:"Paparan kamera aktif. Ini demo visual, bukan penjejakan AR penuh.",cameraError:"Akses kamera tidak tersedia. Anda masih boleh menikmati cerita.",arOverlay:"Pemandangan Pulau Mayat akan muncul di sini",aboutEyebrow:"Kisah dari Labuan",aboutHeading:"Menghidupkan legenda tempatan",aboutText:"Pulau Mayat ialah konsep buku cerita kanak-kanak yang diinspirasikan oleh cerita rakyat tempatan. Laman ini direka untuk berkongsi kisah secara lembut dan interaktif.",footerText:"Kisah kecil, dibawa oleh lautan.",pages:[["Kampung di tepi sungai","Pada zaman dahulu, berhampiran perairan Labuan yang tenang, tinggal seorang pemuda bernama Awang Gading. Kampung itu damai, dan sungai membawa cerita dari tempat yang jauh."],["Penemuan yang misteri","Pada suatu hari, seorang bayi yang bercahaya ditemui berhampiran sungai. Penduduk kampung menyambutnya dengan penuh kasih sayang dan menamakannya Dayang Kumunah."],["Persahabatan yang mekar","Tahun demi tahun berlalu, Awang Gading dan Dayang Kumunah semakin rapat. Hari-hari mereka dipenuhi kebaikan, gelak tawa, dan bunyi kampung yang tenang."],["Sebuah janji","Sebelum mereka berkahwin, satu janji telah dibuat. Janji itu perlu diingati, walaupun kehidupan menjadi sibuk dan kampung semakin sunyi."],["Sungai mengingati","Pada suatu pagi, sungai terasa berbeza. Rahsia lama terbongkar, dan penduduk kampung mengingati betapa pentingnya menepati janji."],["Legenda terus hidup","Maka, kisah Pulau Mayat diwariskan dari satu generasi ke generasi seterusnya, seperti perahu kecil yang belayar merentasi lautan."]]},
+kdy:{navStory:"Buku Cerita",navCharacters:"Watak",navAbout:"Pasal",eyebrow:"Cerita dari ayer Labuan",heroTitle:'Cerita <span>di balik kabus</span>',heroDesc:"Belayar dalam cerita Pulau Mayat, tempat janji dan laut bertemu.",startReading:"Mula membaca",meetCharacters:"Kenali watak",noteOne:"Pulau damit, cerita basar",noteTwo:"Buka halaman. Cari ajaib.",storyEyebrow:"Cerita bermula di sini",storyHeading:"Satu halaman demi satu",storyIntro:"Baca cerita, kenali watak, dan ikuti perjalanan di laut.",storyLabel:"Cerita Pulau Mayat",previous:"Sebelum",next:"Seterusnya",storyNote:"Teks Kedayan ini perlu disemak oleh penutur fasih sebelum diterbitkan.",charactersEyebrow:"Kawan dalam cerita",charactersHeading:"Kenali watak-watak",charactersIntro:"Setiap cerita ada watak yang diingati. Mari kenali orang Pulau Mayat.",awangDesc:"Anak muda yang baik hati, bermula perjalanannya di tepi sungai.",dayangDesc:"Gadis yang lembut dan penuh misteri. Kedatangannya mengubah kampung.",patinName:"Ikan Patin",patinDesc:"Bahagian penting dalam cerita sungai dan janji yang mesti ditepati.",arEyebrow:"Ajaib di skrin",arHeading:"Hidupkan pulau",arDesc:"Cuba paparan kamera dan bayangkan pulau muncul di sekeliling. Cerita juga boleh dibaca tanpa kamera.",cameraStart:"Cuba kamera",cameraStop:"Tutup kamera",cameraOff:"Kamera tutup. Demo ini inda mengesan penanda buku.",cameraOn:"Paparan kamera aktif. Ini demo visual, bukannya penjejakan AR penuh.",cameraError:"Kamera inda dapat digunakan. Cerita masih boleh dibaca.",arOverlay:"Pemandangan Pulau Mayat akan muncul di sini",aboutEyebrow:"Cerita dari Labuan",aboutHeading:"Menghidupkan cerita lama",aboutText:"Pulau Mayat ialah konsep buku cerita kanak-kanak berdasarkan cerita rakyat tempatan. Laman ini berkongsi cerita secara lembut dan interaktif.",footerText:"Cerita damit, dibawa laut.",pages:[["Kampung di tepi sungai","Dahulu, di tepi ayer Labuan yang tenang, tinggal seorang anak muda bernama Awang Gading. Kampungnya aman, dan sungai membawa cerita dari tempat jauh."],["Penemuan yang misteri","Suatu hari, bayi yang bercahaya dijumpai di tepi sungai. Orang kampung menyambutnya dengan kasih sayang lalu menamakannya Dayang Kumunah."],["Persahabatan","Tahun berganti tahun, Awang Gading dan Dayang Kumunah semakin rapat. Hari-hari mereka penuh kebaikan dan gelak tawa."],["Sebuah janji","Sebelum berkahwin, satu janji dibuat. Janji itu mesti diingati walaupun kehidupan menjadi sibuk."],["Sungai mengingati","Pada suatu pagi, sungai terasa lain. Rahsia lama terbuka, dan orang kampung mengingati pentingnya menepati janji."],["Cerita terus hidup","Cerita Pulau Mayat diwariskan dari satu generasi ke generasi seterusnya, seperti perahu kecil yang belayar di laut."]]}}
+let lang="en",page=0,stream=null;
+const $=id=>document.getElementById(id);
+function applyLanguage(){const t=translations[lang];document.documentElement.lang=lang==="ms"?"ms":lang==="kdy"?"ms":"en";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(t[key]!==undefined)el.innerHTML=t[key]});renderPage()}
+function renderPage(){const t=translations[lang],p=t.pages[page];$("pageTitle").textContent=p[0];$("pageText").textContent=p[1];$("pageCount").textContent=`${page+1} / ${t.pages.length}`;$("prevPage").disabled=page===0;$("nextPage").disabled=page===t.pages.length-1;$("pageDots").innerHTML="";t.pages.forEach((_,i)=>{const b=document.createElement("button");b.className="dot"+(i===page?" active":"");b.setAttribute("aria-label",`Page ${i+1}`);b.setAttribute("aria-current",i===page?"page":"false");b.addEventListener("click",()=>{page=i;renderPage()});$("pageDots").appendChild(b)})}
+$("language").addEventListener("change",e=>{lang=e.target.value;applyLanguage()});
+$("prevPage").addEventListener("click",()=>{if(page>0){page--;renderPage()}});
+$("nextPage").addEventListener("click",()=>{if(page<translations[lang].pages.length-1){page++;renderPage()}});
+const nav=$("mainNav"),menu=$("menuToggle");
+menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰"});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));
+$("cameraButton").addEventListener("click",async()=>{const video=$("cameraVideo"),preview=$("arPreview"),t=translations[lang];if(stream){stream.getTracks().forEach(track=>track.stop());stream=null;video.srcObject=null;preview.classList.remove("camera-on");$("cameraButton").textContent=t.cameraStart;$("cameraStatus").textContent=t.cameraOff;return}if(!navigator.mediaDevices?.getUserMedia){$("cameraStatus").textContent=t.cameraError;return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});video.srcObject=stream;preview.classList.add("camera-on");$("cameraButton").textContent=t.cameraStop;$("cameraStatus").textContent=t.cameraOn}catch(err){$("cameraStatus").textContent=t.cameraError}});
+window.addEventListener("beforeunload",()=>{if(stream)stream.getTracks().forEach(track=>track.stop())});
+applyLanguage();
+</script>
+</body>
+</html>
