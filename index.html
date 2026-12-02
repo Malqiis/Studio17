@@ -1,601 +1,543 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#dcefea">
-<title>Pulau Mayat — A Misty Island Storybook</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="/arstudio17/libs/mindar/mindar-image-three.prod.js"></script>
-    <script src="/arstudio17/coding/studio17/main.js" type="module"></script>
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-<style>
-:root{--mist:#dcefea;--foam:#a8d5d1;--sea:#5f9ea0;--deep:#245b60;--sand:#f6e9c9;--ink:#21494d;--paper:#fffdf7;--white:#fff;--shadow:0 16px 42px #245b6018;--radius:24px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Nunito","Noto Sans",sans-serif;font-size:17px;line-height:1.65;transition:background .3s,color .3s,border-color .3s}
-button,a,select{font:inherit}
-a{color:inherit;text-decoration:none}
-button{cursor:pointer}
-:focus-visible{outline:3px solid #d18a55;outline-offset:4px}
-h1,h2,h3,.brand,.button,.nav a{font-family:"Fredoka",sans-serif}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(2.6rem,6vw,5.4rem);line-height:1.04;letter-spacing:-.03em;margin-bottom:18px}
-h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;margin-bottom:14px}
-h3{font-size:1.35rem;line-height:1.2}
-p{max-width:68ch}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-.eyebrow{font:700 .78rem "Quicksand",sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--sea)}
-.muted{color:#587b7d}
-.site-header{position:sticky;top:0;z-index:20;background:#fffdf7eF;backdrop-filter:blur(14px);border-bottom:1px solid #dcefea;transition:background .3s,color .3s,border-color .3s}
-.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font-size:1.3rem;font-weight:600;display:flex;align-items:center;gap:10px;color:var(--deep)}
-.brand-mark{width:38px;height:38px;border-radius:50% 50% 45% 45%;background:var(--foam);display:grid;place-items:center;font-size:1.2rem}
-.nav{display:flex;align-items:center;gap:22px;font:500 .95rem "Quicksand",sans-serif}
-.nav a:hover{color:var(--sea)}
-.header-actions{display:flex;align-items:center;gap:10px}
-select{border:1px solid #c3deda;border-radius:999px;background:#fff;padding:10px 14px;color:var(--deep);font:600 .9rem "Quicksand",sans-serif;max-width:100%}
-.menu-toggle{display:none;border:1px solid #c3deda;background:#fff;border-radius:14px;padding:9px 12px;color:var(--deep)}
-.theme-toggle{width:43px;height:43px;border-radius:50%;border:1px solid #c3deda;background:#fff;color:#245b60;font-size:20px;transition:.3s}
-.theme-toggle:hover{transform:rotate(15deg)}
-
-.hero{position:relative;overflow:hidden;padding:74px 0 86px;background:linear-gradient(180deg,#dcefea 0%,#eaf4ed 65%,#fffdf7 100%);transition:background .3s,color .3s}
-.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:40px}
-.hero-copy{position:relative;z-index:2}
-.hero h1 span{color:var(--sea);display:block}
-.hero p{font-size:1.12rem;color:#52777a;max-width:440px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 22px;font-weight:500;transition:transform .2s,box-shadow .2s;background:var(--deep);color:white;box-shadow:0 7px 0 #17464a}
-.button:hover{transform:translateY(-2px);box-shadow:0 9px 0 #17464a}
-.button.secondary{background:#fffdf7;color:var(--deep);border:1px solid #c5dfda;box-shadow:0 5px 0 #d8e7df}
-.button.small{padding:9px 16px;font-size:.95rem}
-.hero-art{min-height:400px;position:relative;display:grid;place-items:center}
-.island-scene{width:100%;max-width:600px;filter:drop-shadow(0 18px 28px #2c747322)}
-.float-note{position:absolute;background:#fffdf0eF;padding:10px 16px;border-radius:18px;box-shadow:var(--shadow);font:600 .9rem "Quicksand",sans-serif}
-.note-one{left:1%;top:15%;transform:rotate(-5deg)}
-.note-two{right:2%;bottom:13%;transform:rotate(4deg)}
-
-.section{padding:82px 0;transition:background .3s,color .3s}
-.section.soft{background:#edf6f1}
-.section-head{max-width:680px;margin:0 auto 38px;text-align:center}
-.section-head p{margin:0 auto;color:#587b7d}
-
-/* 12-PAGE STORYBOOK */
-.story-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.story-panel{background:#fff;border:1px solid #e2efea;border-radius:28px;padding:clamp(20px,4vw,38px);box-shadow:var(--shadow);transition:background .3s,color .3s,border-color .3s}
-.story-illustration{min-height:340px;border-radius:24px;overflow:hidden;background:linear-gradient(#d9eeeb,#a8d5d1);display:grid;place-items:center;position:relative}
-.story-illustration model-viewer{width:100%;height:340px;--poster-color:transparent}
-.story-badge{position:absolute;top:14px;left:14px;z-index:2;background:#fffdf0e8;color:var(--deep);padding:6px 12px;border-radius:999px;font:700 .82rem "Quicksand",sans-serif}
-.story-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
-.page-count{font:700 .9rem "Quicksand",sans-serif;background:#edf6f1;padding:7px 12px;border-radius:999px}
-.story-title{font-size:1.75rem;margin-bottom:12px}
-.story-text{font-size:1.08rem;min-height:110px}
-.voice-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
-.story-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
-.story-controls .button{box-shadow:none;padding:11px 17px}
-.story-controls .button:disabled{opacity:.4;cursor:not-allowed}
-.dots{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
-.dot{width:8px;height:8px;border:0;padding:0;border-radius:50%;background:#c8dfda}
-.dot.active{background:var(--deep);width:20px;border-radius:99px}
-.page-jump-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
-.page-chip{border:1px solid #c5dfda;background:#fffdf7;color:var(--deep);border-radius:12px;padding:6px 8px;font:700 .82rem "Quicksand",sans-serif}
-.page-chip.active{background:var(--deep);color:#fff;border-color:var(--deep)}
-.language-note{font-size:.85rem;color:#6b898a;margin-top:14px;margin-bottom:0}
-
-/* CHARACTER 3D GALLERY */
-.character-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;max-width:850px;margin:auto}
-.character-card{background:white;border:1px solid #e2efea;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);text-align:center;transition:background .3s,color .3s,border-color .3s}
-.character-viewer{height:340px;position:relative;background:linear-gradient(160deg,#dcefea,#a8d5d1)}
-.character-model{width:100%;height:100%;--poster-color:transparent}
-.tap-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#fffdf0e8;color:#245b60;padding:7px 14px;border-radius:20px;font-size:12px;pointer-events:none;white-space:nowrap}
-.character-info{padding:22px}
-.character-info p{margin:10px auto 18px;color:#587b7d}
-
-/* AR DISPLAY */
-.ar-box{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:#dcefea;border-radius:30px;padding:clamp(24px,5vw,48px);transition:background .3s,color .3s}
-.ar-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.ar-display-wrapper{width:100%;min-width:0}
-.ar-preview{position:relative;width:100%;height:340px;overflow:hidden;border-radius:22px;background:linear-gradient(#a8d5d1,#5f9ea0);transition:all .3s ease}
-#ar-container{width:100%;height:100%;position:relative;overflow:hidden}
-#ar-container canvas{width:100% !important;height:100% !important;display:block;object-fit:cover}
-.ar-overlay{position:absolute;bottom:14px;left:14px;right:14px;z-index:2;text-align:center;background:#fffdf0e8;color:var(--deep);padding:9px 12px;border-radius:12px;font:600 .85rem "Quicksand",sans-serif}
-.expand-ar{position:absolute;z-index:1001;top:12px;right:12px;width:43px;height:43px;border:none;border-radius:12px;background:#fffdf0ed;color:#245b60;font-size:24px;cursor:pointer;box-shadow:0 3px 12px #0002}
-.ar-status{font-size:.92rem;font-weight:600;color:#245b60;margin-top:14px}
-.ar-size-hint{font-size:.82rem;color:#587b7d;text-align:center;margin-top:10px}
-.ar-preview.expanded{position:fixed;z-index:9999;inset:0;width:100vw;height:100dvh;border-radius:0;background:#000}
-
-.footer{padding:34px 0;background:#245b60;color:#e8f4ef;transition:background .3s,color .3s}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
-.footer p{margin:0;font-size:.9rem}
-
-/* DARK MODE */
-body.dark{background:#142b30;color:#e1eeee}
-body.dark .site-header{background:#19363beF;border-color:#31545a}
-body.dark .brand{color:#b8e0d9}
-body.dark .nav a{color:#d5e9e5}
-body.dark .nav a:hover{color:#91c9c1}
-body.dark .hero{background:linear-gradient(180deg,#193b40,#21464a 65%,#142b30)}
-body.dark .hero p,body.dark .section-head p,body.dark .muted,body.dark .character-info p,body.dark .ar-size-hint{color:#b4cccc}
-body.dark .eyebrow,body.dark .hero h1 span{color:#9ed1c7}
-body.dark .section{background:#142b30}
-body.dark .section.soft{background:#1a373c}
-body.dark .story-panel,body.dark .character-card{background:#23454a;border-color:#365e61;color:#e1eeee}
-body.dark .story-text,body.dark .story-title,body.dark .ar-status{color:#e1eeee}
-body.dark .page-count{background:#31565a;color:#e1eeee}
-body.dark .story-illustration,body.dark .character-viewer{background:linear-gradient(#315c60,#24474b)}
-body.dark .page-chip{background:#1b383d;color:#e1eeee;border-color:#466c71}
-body.dark .page-chip.active{background:#7ab8b2;color:#102328;border-color:#7ab8b2}
-body.dark .language-note{color:#b4cccc}
-body.dark .ar-box{background:#23474b;color:#e1eeee}
-body.dark .ar-preview{background:linear-gradient(#315e62,#193b40)}
-body.dark .float-note{background:#31565a;color:#e1eeee}
-body.dark .button.secondary{background:#31565a;border-color:#55777a;color:#e1eeee;box-shadow:0 5px 0 #193b40}
-body.dark .theme-toggle{background:#31565a;color:#ffe7a9;border-color:#55777a}
-body.dark select{background:#31565a;color:#e1eeee;border-color:#55777a}
-body.dark .nav{background:#19363b;border-color:#365e61}
-body.dark .story-controls .button{color:#e1eeee}
-body.dark .footer{background:#102328}
-
-@media(max-width:850px){.hero-grid,.story-layout,.ar-box{grid-template-columns:1fr}.hero-art{min-height:310px}.nav{gap:13px}}
-@media(max-width:640px){.container{width:min(100% - 28px,560px)}.header-inner{min-height:68px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:68px;left:14px;right:14px;background:#fffdf7;border:1px solid #dcefea;border-radius:18px;padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.nav.open{display:flex}.header-actions{gap:7px}.header-actions select{max-width:105px;padding:9px}.brand{font-size:1.05rem}.brand-mark{width:32px;height:32px}.hero{padding:48px 0 60px}.hero-grid{gap:12px}.hero-art{min-height:245px}.float-note{font-size:.75rem}.section{padding:60px 0}.character-grid{grid-template-columns:1fr}.character-viewer{height:300px}.story-illustration,.story-illustration model-viewer{height:240px;min-height:240px}.story-controls{flex-wrap:wrap}.page-jump-grid{grid-template-columns:repeat(4,1fr)}.footer-inner{flex-direction:column;align-items:flex-start}.ar-preview{height:240px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kisah Pulau Mayat Labuan — A Digital Folklore Storytelling Experience & WebAR Exhibition by Group 17.">
+  <meta name="theme-color" content="#0D2E92">
+  <title>Kisah Pulau Mayat Labuan | Digital Folklore &amp; WebAR</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./assets/ar/three.module.js",
+        "three/addons/renderers/CSS3DRenderer.js": "./assets/ar/CSS3DRenderer.js"
+      }
+    }
+  </script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="#home" aria-label="Pulau Mayat home"><span class="brand-mark">🌊</span><span>Pulau Mayat</span></a>
-    <nav class="nav" id="mainNav" aria-label="Main navigation">
-      <a href="#story" data-i18n="navStory">Storybook</a>
-      <a href="#characters" data-i18n="navCharacters">Characters</a>
-      <a href="#ar" data-i18n="navAR">AR Experience</a>
-      <a href="#about" data-i18n="navAbout">About</a>
+  <a class="skip" href="#story">Skip to the legend</a>
+
+  <header class="masthead">
+    <nav class="wrap mast-inner" aria-label="Main navigation">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">≈</span>
+        <span>Pulau Mayat</span>
+      </a>
+      <div class="nav-links">
+        <a href="#story">The Story</a>
+        <a href="#characters">The Souls</a>
+        <a href="#ar">WebAR</a>
+        <a href="#quiz">The Challenge</a>
+        <a href="#team">Storytellers</a>
+        <a href="#faq">Guidance</a>
+      </div>
+      <div class="nav-tools">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">☾</button>
+      </div>
     </nav>
-    <div class="header-actions">
-      <button id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode" title="Change theme">🌙</button>
-      <label class="sr-only" for="language">Voice & Text Language</label>
-      <select id="language" aria-label="Choose language and voice">
-        <option value="en">English Voice</option>
-        <option value="ms">Bahasa Melayu Voice</option>
-        <option value="kdy">Kedayan Voice</option>
-      </select>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">☰</button>
-    </div>
-  </div>
-</header>
+  </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow" data-i18n="eyebrow">A story from the waters of Labuan</div>
-      <h1 data-i18n="heroTitle">A legend <span>beneath the mist</span></h1>
-      <p data-i18n="heroDesc">Sail into a gentle, magical tale of Pulau Mayat across 12 pages, 3D scenes, and 3 voice options.</p>
-      <div class="actions">
-        <a class="button" href="#story" data-i18n="startReading">Start reading <span aria-hidden="true">→</span></a>
-        <a class="button secondary" href="#ar" data-i18n="openAR">Open AR Camera</a>
-      </div>
-    </div>
-    <div class="hero-art">
-      <span class="float-note note-one" data-i18n="noteOne">12 pages · 3 voices</span>
-      <svg class="island-scene" viewBox="0 0 620 440" role="img" aria-label="A green island floating in a misty aquamarine sea">
-        <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c2e4df"/><stop offset="1" stop-color="#78b9b7"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91bba1"/><stop offset="1" stop-color="#477d72"/></linearGradient></defs>
-        <ellipse cx="310" cy="300" rx="285" ry="100" fill="url(#sea)"/>
-        <path d="M48 286 Q130 252 204 270 T365 260 T578 280 Q520 340 420 355 Q240 385 100 330Z" fill="#a8d5d1" opacity=".7"/>
-        <path d="M104 278 Q160 188 246 183 Q294 106 376 154 Q467 152 524 267 Q435 307 322 306 Q198 316 104 278Z" fill="url(#hill)"/>
-        <path d="M191 230 Q225 151 292 161 Q334 100 385 166 Q442 173 465 244 Q385 269 311 265 Q238 268 191 230Z" fill="#6f9e83"/>
-        <g fill="#3f776d"><circle cx="250" cy="183" r="30"/><circle cx="293" cy="163" r="37"/><circle cx="350" cy="170" r="31"/><circle cx="402" cy="205" r="34"/><circle cx="214" cy="224" r="27"/><circle cx="450" cy="242" r="25"/></g>
-        <g fill="#d9ece1" opacity=".75"><ellipse cx="160" cy="142" rx="95" ry="22"/><ellipse cx="392" cy="112" rx="110" ry="26"/><ellipse cx="470" cy="165" rx="105" ry="22"/></g>
-        <path d="M80 305 Q150 285 218 307 T370 308 T540 302" fill="none" stroke="#e8f5ec" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-        <g transform="translate(295 274)"><path d="M-30 0 Q0 -10 35 0 L27 16 L-20 16Z" fill="#8c694b"/><path d="M2 -35 L2 -3" stroke="#6e5949" stroke-width="4"/><path d="M0 -32 L0 -3 L-25 -8Z" fill="#f6e9c9"/><path d="M5 -30 L5 -3 L25 -8Z" fill="#fff8e6"/></g>
-        <g fill="#f7f3df" opacity=".9"><circle cx="110" cy="100" r="3"/><circle cx="500" cy="90" r="3"/><circle cx="535" cy="210" r="2"/></g>
-      </svg>
-      <span class="float-note note-two" data-i18n="noteTwo">Turn the page. Find the magic.</span>
-    </div>
-  </div>
-</section>
+  <main id="home">
+    <!-- SECTION 1: HERO -->
+    <section class="hero" aria-labelledby="title">
+      <picture class="hero-image" aria-hidden="true">
+        <source media="(max-width: 600px)" srcset="assets/site/hero-mobile.jpg">
+        <img src="assets/site/labuan-hero.jpg" width="1672" height="941" alt="" fetchpriority="high">
+      </picture>
+      <div class="hero-tone" aria-hidden="true"></div>
+      <div class="ocean-rays" aria-hidden="true"></div>
 
-<!-- 12-PAGE STORYBOOK SECTION -->
-<section class="section" id="story">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="storyEyebrow">12 Interactive Pages</div>
-      <h2 data-i18n="storyHeading">Pages 1 to 12</h2>
-      <p data-i18n="storyIntro">Browse every page from Page 1 to Page 12, preview its 3D scene, and listen in Malay, English, or Kedayan.</p>
-    </div>
-
-    <div class="story-layout">
-      <div class="story-illustration" id="storyArt" aria-label="3D scene preview for current page">
-        <span class="story-badge" id="scenePageBadge">Page 1 Scene</span>
-        <model-viewer
-          id="storyModelViewer"
-          src="./assets/models/scene1.glb"
-          alt="Page 1 3D scene"
-          camera-controls
-          auto-rotate
-          autoplay
-          shadow-intensity="1"
-          exposure="1">
-        </model-viewer>
-      </div>
-
-      <article class="story-panel" aria-live="polite">
-        <div class="story-top">
-          <span class="eyebrow" data-i18n="storyLabel">Pulau Mayat story</span>
-          <span class="page-count" id="pageCount">1 / 12</span>
-        </div>
-        <h3 class="story-title" id="pageTitle">Page 1</h3>
-        <p class="story-text" id="pageText"></p>
-
-        <div class="voice-bar">
-          <button class="button secondary small" id="playVoiceBtn" type="button">🔊 Play Voice</button>
-          <button class="button secondary small" id="stopVoiceBtn" type="button">⏹ Stop</button>
-          <span class="muted" id="voiceStatus" style="font-size:.88rem;">Voice ready</span>
-        </div>
-
-        <div class="story-controls">
-          <button class="button secondary small" id="prevPage" type="button" disabled>← <span data-i18n="previous">Previous</span></button>
-          <div class="dots" id="pageDots" aria-label="Story page progress"></div>
-          <button class="button small" id="nextPage" type="button"><span data-i18n="next">Next</span> →</button>
-        </div>
-
-        <div class="page-jump-grid" id="pageJumpGrid" aria-label="Jump to page 1 through 12"></div>
-
-        <p class="language-note" data-i18n="storyNote">Audio folders: ./assets/audio/vo_bm, ./assets/audio/vo_en, and ./assets/audio/kedayan.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- CHARACTERS SECTION -->
-<section class="section soft" id="characters">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="charactersEyebrow">Friends from the legend</div>
-      <h2 data-i18n="charactersHeading">Meet the characters</h2>
-      <p data-i18n="charactersIntro">Discover Anding and Nilam in 3D. Tap their models to see them come alive!</p>
-    </div>
-
-    <div class="character-grid">
-      <article class="character-card">
-        <div class="character-viewer">
-          <model-viewer class="character-model" src="./assets/models/Anding_Website.glb" alt="Anding 3D character" camera-controls auto-rotate rotation-per-second="20deg" shadow-intensity="1" interaction-prompt="none" exposure="1"></model-viewer>
-          <span class="tap-hint">👆 Tap Anding to animate</span>
-        </div>
-        <div class="character-info">
-          <h3>Anding</h3>
-          <p data-i18n="awangDesc">Meet Anding, one of the characters in the legend of Pulau Mayat.</p>
-          <button class="button small animate-character" type="button">✨ Play Animation</button>
-        </div>
-      </article>
-
-      <article class="character-card">
-        <div class="character-viewer">
-          <model-viewer class="character-model" src="./assets/models/Nilam_Website.glb" alt="Nilam 3D character" camera-controls auto-rotate rotation-per-second="20deg" shadow-intensity="1" interaction-prompt="none" exposure="1"></model-viewer>
-          <span class="tap-hint">👆 Tap Nilam to animate</span>
-        </div>
-        <div class="character-info">
-          <h3>Nilam</h3>
-          <p data-i18n="dayangDesc">Meet Nilam, a special character from the story of Pulau Mayat.</p>
-          <button class="button small animate-character" type="button">✨ Play Animation</button>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- MINDAR 12-PAGE CAMERA SECTION -->
-<section class="section" id="ar">
-  <div class="container">
-    <div class="ar-box">
-      <div class="ar-description">
-        <div class="eyebrow" data-i18n="arEyebrow">A little magic on your screen</div>
-        <h2 data-i18n="arHeading">Bring the island to life</h2>
-        <p data-i18n="arDesc">Point your camera at Pages 1 to 12 from targets.mind to show each 3D scene and play the voice narration.</p>
-        <p class="ar-status" id="cameraStatus">Detected Page: None yet · Voice: English</p>
-        <div class="ar-controls">
-          <button class="button small" id="replayDetectedVoice" type="button">🔊 Replay Page Voice</button>
+      <div class="wrap hero-copy">
+        <p class="eyebrow">Labuan Maritime Folklore · Digital Exhibition</p>
+        <h1 id="title">
+          <span>Kisah Pulau Mayat</span>
+          <em>Labuan</em>
+        </h1>
+        <p class="hero-caption">
+          A tale forgotten by time. A love tested by fate.<br>
+          A legend that still echoes across the waters of Labuan.
+        </p>
+        <p class="hero-sub">Beyond the waves of Labuan lies a story of love, sacrifice, and a mystery that refuses to be forgotten.</p>
+        <div class="hero-actions">
+          <a class="button main-button" href="#story">📖 Uncover The Legend</a>
+          <a class="button quiet" href="#ar" data-scan>📱 Bring The Story To Life</a>
         </div>
       </div>
+      <a class="scroll-link" href="#legend" aria-label="Descend into the legend">↓</a>
+    </section>
 
-      <div class="ar-display-wrapper">
-        <div class="ar-preview" id="arPreview">
-          <div id="ar-container"></div>
-          <div class="ar-overlay" id="arOverlayText">Scan Page 1 – 12 to show its 3D scene</div>
-          <button id="expandAR" class="expand-ar" type="button" aria-label="Enlarge AR display" title="Enlarge AR display">⛶</button>
+    <!-- SECTION 2 & 3: ABOUT THE LEGEND & PROJECT STATISTICS -->
+    <div class="ocean">
+      <div class="ocean-rays" aria-hidden="true"></div>
+      <section class="wrap legend" id="legend" aria-labelledby="legend-title">
+        <p class="eyebrow">Nilam &amp; Anding</p>
+        <h2 id="legend-title">The Legend Beneath The Waves</h2>
+        <div class="legend-prose">
+          <p>Long before modern maps charted the seas of Labuan, whispers of a tragic tale drifted across the waves.</p>
+          <p>A story of devotion, difficult choices, and an island forever bound to its destiny.</p>
+          <p>The legend has survived generations, carried not by books alone, but through stories shared from one storyteller to another.</p>
         </div>
-        <p class="ar-size-hint">Use the expand button to enlarge your AR view.</p>
-      </div>
+      </section>
+
+      <ol class="wrap legend-timeline" aria-label="Arc of the legend">
+        <li>01 · The Beginning<span>Two souls bound by quiet dreams in a coastal village</span></li>
+        <li>02 · The Departure<span>A lone sampan leaving familiar shores behind</span></li>
+        <li>03 · The Oath<span>Words spoken in sorrow that fate refused to undo</span></li>
+        <li>04 · The Mystery<span>Two islands resting side by side off Labuan</span></li>
+      </ol>
+
+      <!-- SECTION 3: PROJECT STATISTICS -->
+      <section class="wrap stats-bar" aria-label="Exhibition highlights">
+        <div class="stat-pill"><strong>📖 12</strong><span>Story Pages</span></div>
+        <div class="stat-pill"><strong>🎭 2</strong><span>Main Characters</span></div>
+        <div class="stat-pill"><strong>📱 12</strong><span>AR Experiences</span></div>
+        <div class="stat-pill"><strong>🧠 10</strong><span>Quiz Questions</span></div>
+        <div class="stat-pill"><strong>🏆 1</strong><span>Achievement Certificate</span></div>
+      </section>
     </div>
-  </div>
-</section>
 
-<section class="section soft" id="about">
-  <div class="container section-head">
-    <div class="eyebrow" data-i18n="aboutEyebrow">A story from Labuan</div>
-    <h2 data-i18n="aboutHeading">Keeping a local legend alive</h2>
-    <p data-i18n="aboutText">Pulau Mayat is a children’s storybook concept inspired by local folklore across 12 interactive pages with 3D scenes and 3 voice options.</p>
-  </div>
-</section>
-</main>
+    <!-- SECTION 4: USER JOURNEY -->
+    <section class="section journey-section" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Voyage Map</p>
+          <h2 id="journey-title">Begin Your Journey Through The Legend</h2>
+          <p class="section-sub">Follow the footsteps of those who sailed before you and uncover the mystery hidden within Pulau Mayat.</p>
+        </header>
+        <ol class="journey">
+          <li>
+            <a href="#story">
+              <span class="step-badge">Step 01</span>
+              <h3>📖 Turn The First Page</h3>
+              <p>Every legend begins with a story waiting to be discovered.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#characters">
+              <span class="step-badge">Step 02</span>
+              <h3>🎭 Meet The Souls Behind The Tale</h3>
+              <p>Learn about the individuals whose lives shaped the fate of the island.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#scenes">
+              <span class="step-badge">Step 03</span>
+              <h3>📱 Unlock Hidden Realities</h3>
+              <p>Use augmented reality to reveal what cannot be seen through ordinary pages.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#ar" data-scan>
+              <span class="step-badge">Step 04</span>
+              <h3>✨ Witness The Legend Awaken</h3>
+              <p>Bring the story into your world and experience it beyond imagination.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#quiz">
+              <span class="step-badge">Step 05</span>
+              <h3>🏆 Prove Your Knowledge</h3>
+              <p>Test your understanding and earn recognition as a keeper of the legend.</p>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <a class="brand" href="#home" style="color:#e8f4ef"><span class="brand-mark">🌊</span><span>Pulau Mayat</span></a>
-    <p data-i18n="footerText">A little story, carried by the sea.</p>
-  </div>
-</footer>
+    <!-- SECTION 5: DIGITAL STORYBOOK -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Interactive Chronicle</p>
+          <h2 id="story-title">Turn Each Page, Uncover Each Secret</h2>
+          <p class="section-sub">Every page reveals another chapter of a legend carried through generations.</p>
+        </header>
 
-<script>
-const PAGE_MODELS = Array.from({ length: 12 }, (_, i) => `./assets/models/scene${i + 1}.glb`);
+        <div class="story-grid" id="bookReader">
+          <figure class="scene-stage book-page" id="bookArt">
+            <img id="pageImage" src="assets/site/page-01.jpg" width="400" height="567" loading="lazy" decoding="async" alt="Page 1 illustration">
+            <figcaption class="stage-label" id="scenePageBadge">AR Interactive Folio</figcaption>
+          </figure>
 
-const translations = {
-  en: {
-    navStory: "Storybook", navCharacters: "Characters", navAR: "AR Experience", navAbout: "About",
-    eyebrow: "A story from the waters of Labuan",
-    heroTitle: "A legend <span>beneath the mist</span>",
-    heroDesc: "Sail into a gentle, magical tale of Pulau Mayat across 12 pages, 3D scenes, and 3 voice options.",
-    startReading: "Start reading →", openAR: "Open AR Camera",
-    noteOne: "12 pages · 3 voices", noteTwo: "Turn the page. Find the magic.",
-    storyEyebrow: "12 Interactive Pages", storyHeading: "Pages 1 to 12",
-    storyIntro: "Browse every page from Page 1 to Page 12, preview its 3D scene, and listen in Malay, English, or Kedayan.",
-    storyLabel: "Pulau Mayat story", previous: "Previous", next: "Next",
-    storyNote: "Audio folders: ./assets/audio/vo_bm, ./assets/audio/vo_en, and ./assets/audio/kedayan.",
-    charactersEyebrow: "Friends from the legend", charactersHeading: "Meet the characters",
-    charactersIntro: "Discover Anding and Nilam in 3D. Tap their models to see them come alive!",
-    awangDesc: "Meet Anding, one of the characters in the legend of Pulau Mayat.",
-    dayangDesc: "Meet Nilam, a special character from the story of Pulau Mayat.",
-    arEyebrow: "A little magic on your screen", arHeading: "Bring the island to life",
-    arDesc: "Point your camera at Pages 1 to 12 from targets.mind to show each 3D scene and play the voice narration.",
-    aboutEyebrow: "A story from Labuan", aboutHeading: "Keeping a local legend alive",
-    aboutText: "Pulau Mayat is a children’s storybook concept inspired by local folklore across 12 interactive pages.",
-    footerText: "A little story, carried by the sea.",
-    pages: Array.from({ length: 12 }, (_, i) => [
-      `Page ${i + 1}`,
-      `Narration for Page ${i + 1} of Pulau Mayat.`
-    ])
-  },
-  ms: {
-    navStory: "Buku Cerita", navCharacters: "Watak", navAR: "Pengalaman AR", navAbout: "Tentang",
-    eyebrow: "Kisah dari perairan Labuan",
-    heroTitle: "Legenda <span>di sebalik kabus</span>",
-    heroDesc: "Terokai kisah Pulau Mayat merentasi 12 halaman, babak 3D, dan 3 pilihan suara.",
-    startReading: "Mula membaca →", openAR: "Buka Kamera AR",
-    noteOne: "12 halaman · 3 suara", noteTwo: "Selak halaman. Temui keajaiban.",
-    storyEyebrow: "12 Halaman Interaktif", storyHeading: "Halaman 1 hingga 12",
-    storyIntro: "Lihat setiap halaman dari Halaman 1 hingga 12, pratonton model 3D, dan dengar suara Melayu, English, atau Kedayan.",
-    storyLabel: "Kisah Pulau Mayat", previous: "Sebelumnya", next: "Seterusnya",
-    storyNote: "Folder audio: ./assets/audio/vo_bm, ./assets/audio/vo_en, dan ./assets/audio/kedayan.",
-    charactersEyebrow: "Sahabat dalam legenda", charactersHeading: "Kenali watak-watak",
-    charactersIntro: "Kenali Anding dan Nilam dalam 3D. Ketuk model mereka untuk melihat animasi!",
-    awangDesc: "Kenali Anding, salah seorang watak dalam legenda Pulau Mayat.",
-    dayangDesc: "Kenali Nilam, watak istimewa dalam kisah Pulau Mayat.",
-    arEyebrow: "Sedikit keajaiban di skrin", arHeading: "Hidupkan pulau ini",
-    arDesc: "Halakan kamera ke Halaman 1 hingga 12 pada targets.mind untuk memaparkan adegan 3D dan memainkan suara.",
-    aboutEyebrow: "Kisah dari Labuan", aboutHeading: "Menghidupkan legenda tempatan",
-    aboutText: "Pulau Mayat ialah konsep buku cerita interaktif 12 halaman berinspirasikan cerita rakyat tempatan.",
-    footerText: "Kisah kecil, dibawa oleh lautan.",
-    pages: Array.from({ length: 12 }, (_, i) => [
-      `Halaman ${i + 1}`,
-      `Penceritaan bagi Halaman ${i + 1} kisah Pulau Mayat.`
-    ])
-  },
-  kdy: {
-    navStory: "Buku Cerita", navCharacters: "Watak", navAR: "AR Kamera", navAbout: "Pasal",
-    eyebrow: "Cerita dari ayer Labuan",
-    heroTitle: "Cerita <span>di balik kabus</span>",
-    heroDesc: "Ikuti cerita Pulau Mayat 12 halaman dengan scene 3D dan 3 pilihan suara.",
-    startReading: "Mula membaca →", openAR: "Buka Kamera AR",
-    noteOne: "12 halaman · 3 suara", noteTwo: "Buka halaman. Cari ajaib.",
-    storyEyebrow: "12 Halaman Cerita", storyHeading: "Halaman 1 sampai 12",
-    storyIntro: "Tengok semua halaman 1 sampai 12, pratonton 3D, dan dangar suara Melayu, English, atau Kedayan.",
-    storyLabel: "Cerita Pulau Mayat", previous: "Sebelum", next: "Seterusnya",
-    storyNote: "Folder audio: ./assets/audio/vo_bm, ./assets/audio/vo_en, dan ./assets/audio/kedayan.",
-    charactersEyebrow: "Kawan dalam cerita", charactersHeading: "Kenali watak-watak",
-    charactersIntro: "Tengok Anding dan Nilam dalam 3D. Tekan model untuk main animasi!",
-    awangDesc: "Ini Anding, watak dalam cerita Pulau Mayat.",
-    dayangDesc: "Ini Nilam, watak istimewa dalam cerita Pulau Mayat.",
-    arEyebrow: "Ajaib di skrin", arHeading: "Hidupkan pulau",
-    arDesc: "Halakan kamera ke Halaman 1 sampai 12 targets.mind untuk nampak model 3D dan dangar suara.",
-    aboutEyebrow: "Cerita dari Labuan", aboutHeading: "Menghidupkan cerita lama",
-    aboutText: "Pulau Mayat ialah buku cerita interaktif 12 halaman dari kisah tradisi tempatan.",
-    footerText: "Cerita damit, dibawa laut.",
-    pages: Array.from({ length: 12 }, (_, i) => [
-      `Halaman ${i + 1}`,
-      `Cerita bagi Halaman ${i + 1} Pulau Mayat.`
-    ])
-  }
-};
+          <article class="story-panel">
+            <div class="story-meta">
+              <div class="lang-control">
+                <label for="language">Story Language</label>
+                <select id="language">
+                  <option value="en">English</option>
+                  <option value="ms">Bahasa Melayu</option>
+                  <option value="kdy">Kedayan (Audio)</option>
+                </select>
+              </div>
+              <span id="pageCount" aria-live="polite">1 / 12</span>
+            </div>
 
-let lang = "en";
-let page = 0;
-let currentAudio = null;
-const $ = id => document.getElementById(id);
+            <h3 id="pageTitle" lang="en">Two islands off Labuan</h3>
+            <p id="pageText" lang="en"></p>
 
-function getVoiceLabel(code) {
-  if (code === "ms") return "Bahasa Melayu";
-  if (code === "kdy") return "Kedayan";
-  return "English";
-}
+            <div class="voice-bar">
+              <button class="button quiet" id="playVoiceBtn" type="button">🔊 Hear The Tale</button>
+              <button class="button bare" id="stopVoiceBtn" type="button">⏹ Pause Voice</button>
+            </div>
+            <p id="voiceStatus" class="status" role="status"></p>
 
-function getAudioCandidates(pageIndex, voiceLang) {
-  const p2 = String(pageIndex + 1).padStart(2, "0");
-  const p1 = String(pageIndex + 1);
-  if (voiceLang === "ms") {
-    return [
-      `./assets/audio/vo_bm/p${p2}-vo.mp3`,
-      `./assets/audio/vo_bm/p${p1}-vo.mp3`,
-      `./assets/audio/vo_bm/page${p1}-ms.mp3`
-    ];
-  }
-  if (voiceLang === "kdy") {
-    return [
-      `./assets/audio/kedayan/p${p2}-vo.mp3`,
-      `./assets/audio/kedayan/p${p2}-kdy-vo.mp3`,
-      `./assets/audio/kedayan/p${p1}-vo.mp3`,
-      `./assets/audio/kedayan/page${p1}-kdy.mp3`
-    ];
-  }
-  return [
-    `./assets/audio/vo_en/p${p2}-en-vo.mp3`,
-    `./assets/audio/vo_en/p${p2}-vo.mp3`,
-    `./assets/audio/vo_en/page${p1}-en.mp3`
-  ];
-}
+            <nav id="pageJumpGrid" class="page-grid" aria-label="Choose chapter page"></nav>
 
-function stopVoice() {
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.currentTime = 0;
-    currentAudio = null;
-  }
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-  $("voiceStatus").textContent = "Voice stopped";
-}
+            <div class="page-arrows">
+              <button class="button bare" id="prevPage" type="button">← Previous Page</button>
+              <button class="button quiet" id="nextPage" type="button">Next Page →</button>
+            </div>
 
-function tryPlayAudioList(urls, index, spokenText, voiceLang) {
-  if (index >= urls.length) {
-    if ("speechSynthesis" in window) {
-      const utter = new SpeechSynthesisUtterance(spokenText);
-      utter.lang = voiceLang === "en" ? "en-US" : "ms-MY";
-      utter.onend = () => { $("voiceStatus").textContent = "Voice finished"; };
-      window.speechSynthesis.speak(utter);
-    } else {
-      $("voiceStatus").textContent = `Selected voice: ${getVoiceLabel(voiceLang)}`;
-    }
-    return;
-  }
+            <div class="marker-callout">
+              <p class="marker-copy">
+                <strong>Don't have the physical book?</strong><br>
+                The legend remains within your reach. Scan this marker directly from your screen using a mobile phone and continue your journey.
+              </p>
+              <div class="voice-bar">
+                <button class="button bare" id="openMarker" type="button">🔍 View Marker In Full</button>
+                <a class="button main-button" href="#ar" data-scan>📱 Experience This Scene</a>
+              </div>
+            </div>
 
-  const audio = new Audio(urls[index]);
-  currentAudio = audio;
-  audio.addEventListener("ended", () => {
-    $("voiceStatus").textContent = "Voice finished";
-  });
-  audio.play().catch(() => {
-    tryPlayAudioList(urls, index + 1, spokenText, voiceLang);
-  });
-}
+            <div id="bookEnding" class="book-ending" hidden>
+              <p><strong>The tale has been told. Now witness it come alive.</strong></p>
+              <div class="voice-bar">
+                <a class="button main-button" href="#ar" data-scan>✨ Bring The Legend To Life</a>
+                <a class="button quiet" href="#characters">🎭 Meet The Characters</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-function playPageVoice(pageIndex = page, voiceLang = lang) {
-  stopVoice();
-  const p = translations[voiceLang].pages[pageIndex] || translations.en.pages[pageIndex];
-  const spokenText = `${p[0]}. ${p[1]}`;
-  $("voiceStatus").textContent = `Playing Page ${pageIndex + 1} (${getVoiceLabel(voiceLang)})...`;
-  tryPlayAudioList(getAudioCandidates(pageIndex, voiceLang), 0, spokenText, voiceLang);
-}
-window.playPageVoice = playPageVoice;
+    <!-- SECTION 6: CHARACTER SECTION -->
+    <section class="section cast" id="characters" aria-labelledby="cast-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Those Who Shaped The Fate Of Pulau Mayat</p>
+          <h2 id="cast-title">The Souls Behind The Legend</h2>
+        </header>
 
-function renderPage() {
-  const t = translations[lang];
-  const p = t.pages[page];
+        <div class="character-grid">
+          <article class="character-card" data-character="nilam">
+            <div class="portrait">
+              <img src="assets/site/nilam.jpg" alt="Portrait of Nilam" loading="lazy" decoding="async">
+            </div>
+            <div class="character-info">
+              <span class="char-tag">Pulau Rusukan Kecil</span>
+              <h3>Nilam</h3>
+              <p>Bound by circumstance and tested by destiny, Nilam stands at the heart of a tale that would forever change the fate of an island.</p>
+              <button class="button main-button" type="button">✨ Witness Their Story</button>
+              <p class="status model-status" role="status"></p>
+            </div>
+          </article>
 
-  $("pageTitle").textContent = p[0];
-  $("pageText").textContent = p[1];
-  $("pageCount").textContent = `${page + 1} / ${t.pages.length}`;
-  $("scenePageBadge").textContent = `Page ${page + 1} Scene`;
-  $("storyModelViewer").src = PAGE_MODELS[page] || PAGE_MODELS[0];
-  $("storyModelViewer").alt = `Page ${page + 1} 3D scene`;
+          <article class="character-card" data-character="anding">
+            <div class="portrait">
+              <img src="assets/site/anding.jpg" alt="Portrait of Anding" loading="lazy" decoding="async">
+            </div>
+            <div class="character-info">
+              <span class="char-tag">Pulau Rusukan Besar</span>
+              <h3>Anding</h3>
+              <p>Loyal beyond reason and fearless before uncertainty, Anding's journey became inseparable from the legend remembered today.</p>
+              <button class="button main-button" type="button">✨ Witness Their Story</button>
+              <p class="status model-status" role="status"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  $("prevPage").disabled = page === 0;
-  $("nextPage").disabled = page === t.pages.length - 1;
+    <!-- SECTION 7: AR EXPERIENCE & 3-CARD INTERACTIVE CAROUSEL -->
+    <section class="section scan" id="ar" aria-labelledby="ar-title">
+      <div class="ocean-rays" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="scan-grid">
+          <div class="scan-copy">
+            <p class="eyebrow">Augmented Reality</p>
+            <h2 id="ar-title">Bring The Legend Into Your World</h2>
+            <p class="section-sub">Point your camera toward any illustrated page or digital marker and watch the story awaken before your eyes.</p>
+            <p>What was once confined to the pages of a storybook can now appear before you. Explore the scene, then turn the page to continue — or open a marker on another screen to experience it without the printed book.</p>
 
-  const dots = $("pageDots");
-  dots.innerHTML = "";
-  t.pages.forEach((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "dot" + (i === page ? " active" : "");
-    b.setAttribute("aria-label", `Go to page ${i + 1}`);
-    b.addEventListener("click", () => { page = i; renderPage(); });
-    dots.appendChild(b);
-  });
+            <div class="voice-bar">
+              <button class="button main-button" id="cameraButton" type="button">🚀 Awaken The Legend</button>
+              <button class="button quiet" id="openCurrentMarkerBtn" type="button">🔍 Open Page Marker</button>
+              <button class="button bare" id="replayDetectedVoice" type="button" disabled>🔊 Replay Narration</button>
+            </div>
 
-  const jumpGrid = $("pageJumpGrid");
-  jumpGrid.innerHTML = "";
-  t.pages.forEach((_, i) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "page-chip" + (i === page ? " active" : "");
-    btn.textContent = `Page ${i + 1}`;
-    btn.addEventListener("click", () => { page = i; renderPage(); });
-    jumpGrid.appendChild(btn);
-  });
-}
+            <div class="scan-meta-links">
+              <a class="inline-link" href="#scenes">↓ All 3D scenes &amp; markers</a>
+              <span aria-hidden="true"> · </span>
+              <a class="inline-link" href="#camera-help">Camera permission guide</a>
+            </div>
 
-function applyLanguage() {
-  const t = translations[lang];
-  document.documentElement.lang = lang === "en" ? "en" : "ms";
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.dataset.i18n;
-    if (t[key] !== undefined) el.innerHTML = t[key];
-  });
-  renderPage();
-}
+            <p class="status">AR test build: scan Chapter 1 to load Scene 1. Tap the model to switch animation.</p>
+            <p class="status" id="cameraStatus" role="status"></p>
+            <p class="status" id="clip-name" aria-live="polite"></p>
+            <p class="privacy-note">Camera images stay strictly on your device.</p>
+          </div>
 
-$("language").addEventListener("change", e => {
-  lang = e.target.value;
-  applyLanguage();
-  $("voiceStatus").textContent = `Voice: ${getVoiceLabel(lang)}`;
-});
+          <!-- VIEWFINDER FRAME INSPIRED BY REFERENCE -->
+          <div class="viewfinder-wrap">
+            <div id="arPreview" class="ar-preview">
+              <div class="vf-hud-top" aria-hidden="true">
+                <span class="vf-pill"><i class="vf-dot"></i> <span id="vfStateLabel">THE AR VIEWFINDER</span></span>
+                <span class="vf-tag">AUTO SCAN</span>
+              </div>
 
-$("prevPage").addEventListener("click", () => { if (page > 0) { page--; renderPage(); } });
-$("nextPage").addEventListener("click", () => { if (page < translations[lang].pages.length - 1) { page++; renderPage(); } });
-$("playVoiceBtn").addEventListener("click", () => playPageVoice(page, lang));
-$("stopVoiceBtn").addEventListener("click", stopVoice);
-$("replayDetectedVoice").addEventListener("click", () => playPageVoice(page, lang));
+              <div class="vf-reticle" aria-hidden="true">
+                <span class="vf-corner tl"></span>
+                <span class="vf-corner tr"></span>
+                <span class="vf-corner bl"></span>
+                <span class="vf-corner br"></span>
+              </div>
 
-const nav = $("mainNav");
-const menu = $("menuToggle");
-menu.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menu.setAttribute("aria-expanded", String(open));
-  menu.textContent = open ? "✕" : "☰";
-});
-nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menu.setAttribute("aria-expanded", "false");
-  menu.textContent = "☰";
-}));
+              <div id="ar-container"></div>
+              <div id="arOverlayText" class="ar-overlay">Camera standing by. Tap "Awaken The Legend" and frame a story page.</div>
+              <button id="expandAR" type="button" class="expand" aria-label="Expand AR viewport" aria-pressed="false">⛶</button>
+            </div>
+          </div>
+        </div>
 
-const themeToggle = $("themeToggle");
-themeToggle.addEventListener("click", () => {
-  const isDark = document.body.classList.toggle("dark");
-  themeToggle.textContent = isDark ? "☀️" : "🌙";
-  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-});
+        <!-- 3-CARD INTERACTIVE CAROUSEL -->
+        <div id="scenes" class="scene-hub">
+          <header class="section-head">
+            <p class="eyebrow">12 Sacred Markers</p>
+            <h3>Chapters Of The Living Legend</h3>
+            <p class="section-sub">Browse the twelve illustrated markers and summon any chapter into augmented reality.</p>
+          </header>
 
-const expandAR = $("expandAR");
-const arPreview = $("arPreview");
-expandAR.addEventListener("click", () => {
-  const expanded = arPreview.classList.toggle("expanded");
-  expandAR.textContent = expanded ? "✕" : "⛶";
-});
+          <div id="arCards" class="scene-carousel-deck" aria-live="polite"></div>
 
-document.querySelectorAll(".character-card").forEach(card => {
-  const model = card.querySelector("model-viewer");
-  const button = card.querySelector(".animate-character");
-  async function playAnimation() {
-    await model.updateComplete;
-    if (!model.availableAnimations.length) {
-      alert("No animation found in this GLB file.");
-      return;
-    }
-    model.pause();
-    model.animationName = model.availableAnimations[0];
-    model.currentTime = 0;
-    model.play();
-  }
-  model.addEventListener("click", playAnimation);
-  button.addEventListener("click", playAnimation);
-});
+          <div class="carousel-controls" aria-label="Scene carousel navigation">
+            <button type="button" class="button quiet" id="carouselPrev">← Previous</button>
+            <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="Scene groups"></div>
+            <button type="button" class="button quiet" id="carouselNext">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-applyLanguage();
-</script>
-<script type="module" src="./main.js"></script>
+    <!-- SECTION 8, 9 & 10: QUIZ, RESULT TIERS & CERTIFICATE -->
+    <section class="section quiz" id="quiz" aria-labelledby="quiz-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Trial of Remembrance</p>
+          <h2 id="quiz-title">The Legend Challenge</h2>
+          <p class="section-sub">Have you truly listened to the whispers of Pulau Mayat, or do its secrets still remain hidden from you?</p>
+        </header>
+
+        <div class="quiz-panel">
+          <div id="quizIntro">
+            <p>Only those who understand the tale may earn the title of <strong>Keeper of the Legend</strong>. Answer 10 trials across the tale — 20 seconds per question in timed mode.</p>
+
+            <div class="learning-outcome">
+              <h3>Learning Outcomes</h3>
+              <p>After completing this experience, explorers will:</p>
+              <ul>
+                <li>Understand the legend of Pulau Mayat and its roots in Labuan folklore.</li>
+                <li>Recognize the main characters, Nilam and Anding, and the consequences of their choices.</li>
+                <li>Learn the cultural significance and moral wisdom preserved in the story.</li>
+                <li>Experience interactive storytelling through Web Augmented Reality.</li>
+                <li>Demonstrate comprehension through The Legend Challenge.</li>
+              </ul>
+            </div>
+
+            <label class="untimed-label">
+              <input id="untimed" type="checkbox"> Explore without a countdown timer
+            </label>
+            <div class="quiz-actions">
+              <button id="startQuiz" class="button main-button" type="button">🧠 Accept The Challenge</button>
+            </div>
+          </div>
+
+          <div id="quizPlay" hidden>
+            <div class="story-meta">
+              <span id="questionCount"></span>
+              <span id="quizTimer"></span>
+            </div>
+            <progress id="quizProgress" max="10" value="1" aria-label="Challenge progress"></progress>
+            <h3 id="questionText" tabindex="-1"></h3>
+            <div id="quizOptions" class="quiz-options"></div>
+            <p id="quizFeedback" role="status"></p>
+            <div class="page-arrows">
+              <button id="prevQuestion" class="button bare" type="button">← Previous</button>
+              <button id="nextQuestion" class="button main-button" type="button">Next Trial →</button>
+            </div>
+          </div>
+
+          <div id="quizResult" hidden>
+            <p id="scoreBadge" class="eyebrow"></p>
+            <h3 id="scoreTitle" tabindex="-1"></h3>
+            <p id="scoreText" class="result-message"></p>
+
+            <form id="certificateForm">
+              <label for="personName">Inscribe your name on the certificate</label>
+              <input id="personName" maxlength="70" placeholder="Enter your full name" required autocomplete="off">
+              <button class="button main-button" type="submit">🏆 Claim Certificate</button>
+            </form>
+
+            <section id="certificate" hidden aria-label="Certificate of Folklore Mastery">
+              <div class="certificate-paper">
+                <p class="cert-kicker">Kisah Pulau Mayat Labuan · Keeper of The Legend</p>
+                <h3>Certificate of Folklore Mastery</h3>
+                <p class="cert-sub">Presented in recognition of outstanding achievement in exploring and understanding the legend of Pulau Mayat.</p>
+                <p id="certificateName"></p>
+                <p id="certificateDetails"></p>
+                <p class="cert-foot">May this certificate stand as a reminder that stories endure when they are remembered and shared.</p>
+              </div>
+              <div class="quiz-actions">
+                <button class="button quiet" id="downloadPNG" type="button">⬇ Download PNG</button>
+                <button class="button quiet" id="downloadPDF" type="button">⬇ Download PDF</button>
+                <button class="button bare" id="shareResult" type="button">📤 Share Achievement</button>
+              </div>
+              <p id="certificateStatus" class="status" role="status"></p>
+            </section>
+
+            <button id="restartQuiz" class="button bare" type="button">↻ Re-enter The Challenge</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: TEAM -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">The Minds Behind The Legend</p>
+          <h2 id="team-title">Those Who Brought The Story To Life</h2>
+          <p class="section-sub">Every legend requires storytellers. Behind this digital experience is a dedicated team committed to preserving folklore through creativity, technology, and innovation.</p>
+        </header>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <span class="step-badge">Group 17 · Lead &amp; WebAR</span>
+            <h3>Muhamad Haziq Bin Nasir</h3>
+            <p>WebAR Architecture, Front-End Engineering &amp; Interactive Storytelling</p>
+          </article>
+          <article class="team-card">
+            <span class="step-badge">Group 17 · 3D &amp; Visuals</span>
+            <h3>3D Environment &amp; Character Artist</h3>
+            <p>Blender 3D Modeling, Scene Composition &amp; Storybook Illustration</p>
+          </article>
+          <article class="team-card">
+            <span class="step-badge">Group 17 · Narrative &amp; Audio</span>
+            <h3>Folklore Script &amp; Narration Lead</h3>
+            <p>Bilingual Adaptation, Voice Direction &amp; Cultural Research</p>
+          </article>
+          <article class="team-card">
+            <span class="step-badge">Group 17 · UX &amp; QA</span>
+            <h3>Interactive Experience &amp; Testing</h3>
+            <p>User Journey Design, Cross-Device Testing &amp; Exhibition Showcase</p>
+          </article>
+        </div>
+
+        <p class="team-note">
+          Produced for <strong>IT32603 Augmented Reality</strong>, Multimedia Technology Programme, Faculty of Computing and Informatics, <strong>Universiti Malaysia Sabah Kampus Antarabangsa Labuan (UMSKAL)</strong>. Adapted from the Labuan folklore of Pulau Rusukan Besar and Pulau Rusukan Kecil.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 12 & 13: FAQ & TROUBLESHOOTING -->
+    <section class="section help" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Wayfinder's Compendium</p>
+          <h2 id="faq-title">Need Guidance On Your Journey?</h2>
+          <p class="section-sub">Find answers to common questions and continue your exploration of Pulau Mayat without interruption.</p>
+        </header>
+
+        <div class="faq-list">
+          <details open>
+            <summary>1. How do I navigate the Digital Storybook and audio narration?</summary>
+            <p>Use the <strong>Previous Page</strong> and <strong>Next Page</strong> buttons, tap any chapter number from 1 to 12, or swipe directly across the illustration on mobile devices. Switch between English, Bahasa Melayu, and Kedayan audio narration at any time.</p>
+          </details>
+          <details>
+            <summary>2. Can I experience the Augmented Reality scenes without a printed book?</summary>
+            <p>Yes. Select <strong>View Marker In Full</strong> on any story page or chapter card to display the high-resolution marker on a laptop, tablet, or second screen, then scan it using your phone's AR camera.</p>
+          </details>
+          <details id="camera-help">
+            <summary>3. How do I interact with the 3D models once a marker is detected?</summary>
+            <p>Once the 3D scene rises above the page, <strong>tap</strong> the model to cycle through animations, <strong>drag</strong> with one finger to rotate it, and <strong>pinch</strong> with two fingers (or scroll) to zoom in and examine details.</p>
+          </details>
+          <details>
+            <summary>4. Is my camera feed recorded or uploaded anywhere?</summary>
+            <p>Never. All image tracking happens locally in real time inside your mobile browser. No video or camera frames are recorded, stored, or transmitted to any server.</p>
+          </details>
+        </div>
+
+        <h3 class="trouble-title">Troubleshooting &amp; Field Remedies</h3>
+        <dl class="quick-grid">
+          <div>
+            <dt>Camera Permission Not Granted</dt>
+            <dd>Ensure the site is opened over <strong>HTTPS</strong>. Tap the lock/settings icon in your browser address bar, set Camera to <strong>Allow</strong>, and reload the page.</dd>
+          </div>
+          <div>
+            <dt>AR Marker Not Detected</dt>
+            <dd>Keep the page flat and ensure all four corners are visible inside the frame. Avoid harsh screen glare and scan one page at a time in steady lighting.</dd>
+          </div>
+          <div>
+            <dt>Flipbook or Gestures Unresponsive on Mobile</dt>
+            <dd>Swipe horizontally across the illustrated page frame, or use the numbered chapter buttons (1–12) directly below the story text.</dd>
+          </div>
+          <div>
+            <dt>Slow Loading on Unstable Internet</dt>
+            <dd>3D models load on demand only when a page is scanned. Hold steady for a few seconds on the first scan, or explore the digital storybook and quiz while assets finish caching.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SECTION 14: FINAL CALL TO ACTION -->
+    <section class="final-cta" aria-labelledby="cta-title">
+      <div class="ocean-rays" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow">The Waves Remember</p>
+        <h2 id="cta-title">The Legend Awaits</h2>
+        <p class="final-sub">
+          Read the story. Meet the characters. Bring the legend into your world.<br>
+          Discover whether you have what it takes to become a Keeper of the Legend.
+        </p>
+        <div class="hero-actions">
+          <a class="button main-button" href="#story">📖 Uncover The Legend</a>
+          <a class="button quiet" href="#ar" data-scan>📱 Experience AR</a>
+          <a class="button quiet" href="#quiz">🏆 Take The Challenge</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <strong>Kisah Pulau Mayat Labuan</strong>
+      <nav aria-label="Footer links">
+        <a href="#story">The Story</a> ·
+        <a href="#characters">The Souls</a> ·
+        <a href="#ar">WebAR</a> ·
+        <a href="#quiz">The Challenge</a> ·
+        <a href="#team">Group 17</a>
+      </nav>
+      <span>© 2026 Group 17 · IT32603 UMSKAL</span>
+    </div>
+  </footer>
+
+  <dialog id="markerDialog" aria-labelledby="markerTitle">
+    <header>
+      <h2 id="markerTitle">AR Marker</h2>
+      <form method="dialog">
+        <button class="button quiet" type="submit" autofocus>Close</button>
+      </form>
+    </header>
+    <p>Scan this marker with your mobile phone camera in the WebAR section.</p>
+    <img id="fullMarker" width="1410" height="2000" alt="">
+  </dialog>
+
+  <noscript>
+    <p>Please enable JavaScript to experience the interactive storybook, WebAR scanner, and Legend Challenge.</p>
+  </noscript>
 </body>
 </html>
